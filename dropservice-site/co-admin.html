@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion Admin - DropService</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-box {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 320px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #007bff;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    button {
+      width: 100%;
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    p {
+      color: red;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <h1>🔑 Espace Admin</h1>
+    <input type="password" id="password" placeholder="Mot de passe admin">
+    <button onclick="login()">Se connecter</button>
+    <p id="error"></p>
+  </div>
+
+  <script>
+    function login() {
+      const password = document.getElementById("password").value;
+      const adminPass = "admin123"; // 🔒 Change ton mot de passe ici
+
+      if (password === adminPass) {
+        localStorage.setItem("isAdmin", "true");
+        window.location.href = "admin.html"; // redirection
+      } else {
+        document.getElementById("error").textContent = "❌ Mot de passe incorrect";
+      }
+    }
+  </script>
+
+</body>
+</html>

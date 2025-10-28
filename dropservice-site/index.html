@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DropService - Agence Freelance en ligne</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #f5f7fb;
+      color: #333;
+    }
+
+    header {
+      background: #007bff;
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    header p {
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+
+    main {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      width: 300px;
+      text-align: left;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    h3 {
+      color: #333;
+    }
+
+    .price {
+      color: #007bff;
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      background: #f1f3f9;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    DropService - Agence Freelance en ligne
+    <p>Choisis un service, remplis ton brief, et on s’occupe du reste 🚀</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <h3>Création de logo professionnel</h3>
+      <p>Un logo moderne et unique pour ton entreprise ou projet.</p>
+      <p class="price">40 €</p>
+      <button onclick="commander('Création de logo professionnel')">Commander</button>
+    </div>
+
+    <div class="card">
+      <h3>CV design et optimisé</h3>
+      <p>Un CV clair et visuellement attractif pour décrocher plus d’entretiens.</p>
+      <p class="price">25 €</p>
+      <button onclick="commander('CV design et optimisé')">Commander</button>
+    </div>
+
+    <div class="card">
+      <h3>Pack réseaux sociaux (5 posts)</h3>
+      <p>5 visuels + textes pour booster ton image sur Instagram, TikTok ou LinkedIn.</p>
+      <p class="price">30 €</p>
+      <button onclick="commander('Pack réseaux sociaux (5 posts)')">Commander</button>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 DropServiceApp — Créé avec ❤️ sans code backend
+  </footer>
+
+  <script>
+    function commander(service) {
+      const nom = prompt("Ton nom complet :");
+      const email = prompt("Ton email :");
+      const brief = prompt("Décris ton besoin en quelques phrases :");
+
+      if (!nom || !email || !brief) {
+        alert("Merci de remplir tous les champs !");
+        return;
+      }
+
+      const commandes = JSON.parse(localStorage.getItem("commandes")) || [];
+      const nouvelleCommande = {
+        nom,
+        email,
+        service,
+        brief,
+        date: new Date().toLocaleDateString(),
+        statut: "En cours"
+      };
+
+      commandes.push(nouvelleCommande);
+      localStorage.setItem("commandes", JSON.stringify(commandes));
+
+      alert("✅ Merci ! Ta commande a bien été enregistrée.");
+    }
+  </script>
+
+</body>
+</html>
